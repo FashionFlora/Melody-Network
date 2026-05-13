@@ -1,0 +1,34 @@
+seed: 0
+device: auto
+output_dir: runs/babi_qa3_resonant
+
+dataset:
+  name: facebook/babi_qa
+  type: en
+  tasks: [qa3]
+  add_task_token: true
+  max_len: 240
+  lowercase: false
+  min_freq: 1
+
+model:
+  kind: resonant
+  d_model: 48
+  n_waves: 24
+  n_layers: 1
+  n_heads: 4
+  dropout: 0.1
+  reasoning_steps: 8
+  use_global_melody: true
+  use_resonance_attention: true
+  use_memory_decay: true
+
+training:
+  epochs: 40
+  batch_size: 2
+  lr: 0.0005
+  weight_decay: 0.01
+  grad_clip: 1.0
+  log_every: 50
+  eval_every: 1
+  num_workers: 0

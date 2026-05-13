@@ -1,0 +1,28 @@
+seed: 0
+device: auto
+output_dir: runs/babi_qa1_gru
+
+dataset:
+  name: facebook/babi_qa
+  type: en
+  tasks: [qa1]
+  add_task_token: true
+  max_len: 96
+  lowercase: false
+  min_freq: 1
+
+model:
+  kind: gru
+  d_model: 32
+  n_layers: 1
+  dropout: 0.1
+
+training:
+  epochs: 20
+  batch_size: 8
+  lr: 0.0005
+  weight_decay: 0.01
+  grad_clip: 1.0
+  log_every: 50
+  eval_every: 1
+  num_workers: 0

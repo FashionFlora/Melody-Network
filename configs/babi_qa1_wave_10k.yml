@@ -1,0 +1,32 @@
+seed: 0
+device: auto
+output_dir: runs/babi_qa1_wave_10k
+
+dataset:
+  name: facebook/babi_qa
+  type: en-10k
+  tasks: [qa1]
+  add_task_token: true
+  add_answer_token_for_pooling: true
+  max_len: 96
+  lowercase: false
+  min_freq: 1
+
+model:
+  kind: wave
+  d_model: 64
+  n_waves: 64
+  n_layers: 2
+  dropout: 0.2
+  pooling: last
+
+training:
+  epochs: 20
+  batch_size: 16
+  lr: 0.001
+  weight_decay: 0.001
+  grad_clip: 1.0
+  log_every: 100
+  eval_every: 1
+  eval_train_batches: 50
+  num_workers: 0

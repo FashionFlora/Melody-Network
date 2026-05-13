@@ -1,0 +1,57 @@
+seed: 0
+device: auto
+output_dir: runs/resonant_lm_smoke
+
+tokenizer:
+  kind: bpe
+  vocab_size: 8192
+  min_frequency: 2
+  train_samples: 2000
+  reuse_existing: true
+
+dataset:
+  name: roneneldan/TinyStories
+  mode: text
+  train_split: train
+  validation_split: validation
+  text_field: text
+  max_len: 128
+  max_samples: 2000
+  validation_max_samples: 500
+  streaming: false
+
+model:
+  d_model: 128
+  n_waves: 64
+  n_layers: 2
+  n_heads: 8
+  dropout: 0.1
+  attention_mode: mixed
+  normalize_resonance_scores: true
+  use_global_melody: true
+  use_resonance_attention: true
+  use_memory_decay: true
+  use_slow_waves: true
+
+training:
+  epochs: 1
+  max_steps: 100
+  batch_size: 8
+  grad_accum_steps: 2
+  mixed_precision: bf16
+  lr: 0.0003
+  weight_decay: 0.01
+  betas: [0.9, 0.95]
+  warmup_steps: 10
+  grad_clip: 1.0
+  log_every: 10
+  eval_every: 50
+  eval_batches: 5
+  sample_every: 50
+  save_every: 50
+  sample_prompt: "Once upon a time"
+  sample_tokens: 80
+  sample_temperature: 0.8
+  sample_top_k: 50
+  num_workers: 0
+  pin_memory: true

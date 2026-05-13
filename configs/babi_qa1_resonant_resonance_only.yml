@@ -1,0 +1,41 @@
+seed: 0
+device: auto
+output_dir: runs/babi_qa1_resonant_resonance_only
+
+dataset:
+  name: facebook/babi_qa
+  type: en
+  tasks: [qa1]
+  add_task_token: true
+  add_answer_token_for_pooling: true
+  max_len: 96
+  lowercase: false
+  min_freq: 1
+
+model:
+  kind: resonant
+  d_model: 32
+  n_waves: 16
+  n_layers: 1
+  n_heads: 4
+  dropout: 0.1
+  reasoning_steps: 4
+  pooling: last
+  attention_mode: resonance_only
+  init_content_scale: 0.0
+  init_resonance_scale: 1.0
+  normalize_resonance_scores: true
+  use_global_melody: false
+  use_resonance_attention: true
+  use_memory_decay: true
+  use_slow_waves: false
+
+training:
+  epochs: 30
+  batch_size: 8
+  lr: 0.001
+  weight_decay: 0.0
+  grad_clip: 1.0
+  log_every: 50
+  eval_every: 1
+  num_workers: 0

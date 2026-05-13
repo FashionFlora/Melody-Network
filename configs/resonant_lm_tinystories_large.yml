@@ -1,0 +1,55 @@
+seed: 0
+device: auto
+output_dir: runs/resonant_lm_tinystories_large
+
+tokenizer:
+  kind: bpe
+  path: runs/resonant_lm_tinystories/tokenizer.json
+
+dataset:
+  name: roneneldan/TinyStories
+  mode: text
+  train_split: train
+  validation_split: validation
+  text_field: text
+  max_len: 512
+  max_samples: 500000
+  validation_max_samples: 10000
+  streaming: false
+
+model:
+  d_model: 768
+  n_waves: 384
+  n_layers: 8
+  n_heads: 12
+  dropout: 0.1
+  attention_mode: mixed
+  init_content_scale: 1.0
+  init_resonance_scale: 1.0
+  normalize_resonance_scores: true
+  use_global_melody: false
+  use_resonance_attention: true
+  use_memory_decay: true
+  use_slow_waves: false
+
+training:
+  epochs: 1
+  batch_size: 16
+  grad_accum_steps: 1
+  mixed_precision: bf16
+  lr: 0.00025
+  weight_decay: 0.01
+  betas: [0.9, 0.95]
+  warmup_steps: 300
+  grad_clip: 1.0
+  log_every: 20
+  eval_every: 500
+  eval_batches: 50
+  sample_every: 500
+  save_every: 500
+  sample_prompt: "Once upon a time"
+  sample_tokens: 200
+  sample_temperature: 0.8
+  sample_top_k: 50
+  num_workers: 2
+  pin_memory: true
