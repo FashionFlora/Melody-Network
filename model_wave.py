@@ -209,7 +209,7 @@ class DynamicWaveCore(nn.Module):
         self.mix_up = nn.Linear(rank, 2 * n_waves, bias=False)
         nn.init.zeros_(self.mix_up.weight)
 
-        # Odczyt fal do przestrzeni modelu.
+        # Read waves back into model space.
         self.to_out = nn.Linear(2 * n_waves, d_model)
         self.dropout = nn.Dropout(dropout)
 
