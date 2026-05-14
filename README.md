@@ -1,6 +1,6 @@
 # Dynamic Wave Network
 
-Suggested repository name: `dynamic-wave-network`
+
 
 `model_wave.py` contains a compact PyTorch implementation of an attention-free sequence model based on complex-valued dynamic waves. Each token creates an input impulse that updates a bank of learned real/imaginary wave states. The model then reads those wave states into a standard hidden representation for classification or causal language modeling.
 
